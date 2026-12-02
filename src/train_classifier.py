@@ -67,7 +67,6 @@ def main():
     print(y.value_counts().sort_index().to_string())
     print("\nPipeline created:")
     print(pipeline)
-    print("\nSteps 1-3 complete. The model has not been trained or saved.")
 
 
 if __name__ == "__main__":
