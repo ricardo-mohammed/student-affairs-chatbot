@@ -1,7 +1,8 @@
-"""Check FAQ data and create an unfitted text classification pipeline."""
+"""Check FAQ data, train and save a classifier, and show one prediction."""
 
 from pathlib import Path
 
+import joblib
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
@@ -60,13 +61,35 @@ def main():
 
     pipeline = build_pipeline()
 
-    # Display checks only. No training, predictions, or files are saved.
+    # Show a short summary of the data and pipeline.
     print(f"Questions ready: {len(X)}")
     print(f"Categories: {y.nunique()}")
     print("\nQuestions per category:")
     print(y.value_counts().sort_index().to_string())
     print("\nPipeline created:")
     print(pipeline)
+
+    # Step 4: Learn text features and categories from the FAQ questions.
+    # Keep test_queries.csv separate for evaluation later.
+    pipeline.fit(X, y)
+    print("\nTraining complete.")
+
+    # Step 5: Save TF-IDF and the trained classifier together.
+    model_path = root / "models" / "intent_classifier.joblib"
+    model_path.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(pipeline, model_path)
+    print(f"Model saved to: {model_path}")
+
+    # Step 6: Predict a category for one example question.
+    question = "Where can I pay my tuition?"
+    category = pipeline.predict([question])[0]
+    probabilities = pipeline.predict_proba([question])[0]
+    confidence = float(probabilities.max())
+
+    # This is category confidence, not a measure of answer correctness.
+    print(f"\nQuestion: {question}")
+    print(f"Predicted category: {category}")
+    print(f"Confidence: {confidence:.2%}")
 
 
 if __name__ == "__main__":
