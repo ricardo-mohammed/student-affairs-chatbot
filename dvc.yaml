@@ -1,0 +1,16 @@
+stages:
+  ingest:
+    cmd: python src/ingest.py
+    deps:
+      - src/ingest.py
+      - data/raw/faqs.csv
+    outs:
+      - data/processed/docs.json
+
+  embed:
+    cmd: python src/embed.py
+    deps:
+      - src/embed.py
+      - data/processed/docs.json
+    outs:
+      - models/chroma
