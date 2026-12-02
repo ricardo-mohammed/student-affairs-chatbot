@@ -1,0 +1,170 @@
+[
+  {
+    "id": "faq-1",
+    "category": "Tuition & Fees",
+    "question": "How do I pay my tuition?",
+    "answer": "You can pay online through the student portal by credit card or bank transfer, in person at the Cashier's Office, or by mailing a cheque to the Finance Office. Your fee statement lists the exact amount due.",
+    "text": "How do I pay my tuition?\nYou can pay online through the student portal by credit card or bank transfer, in person at the Cashier's Office, or by mailing a cheque to the Finance Office. Your fee statement lists the exact amount due."
+  },
+  {
+    "id": "faq-2",
+    "category": "Tuition & Fees",
+    "question": "When is the tuition payment deadline?",
+    "answer": "Tuition is due on the date printed on your fee statement, normally two weeks before the term starts. Late payments are charged a late fee and may block registration for the next term.",
+    "text": "When is the tuition payment deadline?\nTuition is due on the date printed on your fee statement, normally two weeks before the term starts. Late payments are charged a late fee and may block registration for the next term."
+  },
+  {
+    "id": "faq-3",
+    "category": "Tuition & Fees",
+    "question": "Can I set up a payment plan?",
+    "answer": "Yes. Students can split tuition into up to three instalments by applying for a payment plan in the student portal before the first deadline. A small administration fee applies.",
+    "text": "Can I set up a payment plan?\nYes. Students can split tuition into up to three instalments by applying for a payment plan in the student portal before the first deadline. A small administration fee applies."
+  },
+  {
+    "id": "faq-4",
+    "category": "Tuition & Fees",
+    "question": "How do I get a tuition receipt for taxes?",
+    "answer": "Tax receipts are available in the student portal under Finance > Tax Documents from late February each year. You can download and print them yourself.",
+    "text": "How do I get a tuition receipt for taxes?\nTax receipts are available in the student portal under Finance > Tax Documents from late February each year. You can download and print them yourself."
+  },
+  {
+    "id": "faq-5",
+    "category": "Course Registration",
+    "question": "How do I register for courses?",
+    "answer": "Log in to the student portal, open Course Search, add the sections you want to your cart, and click Register. Your registration window depends on your year of study and is shown in the portal.",
+    "text": "How do I register for courses?\nLog in to the student portal, open Course Search, add the sections you want to your cart, and click Register. Your registration window depends on your year of study and is shown in the portal."
+  },
+  {
+    "id": "faq-6",
+    "category": "Course Registration",
+    "question": "How do I add or drop a course?",
+    "answer": "Use the Add/Drop tool in the student portal before the add/drop deadline listed in the academic calendar. Dropping after the deadline may result in a withdrawal on your record and no refund.",
+    "text": "How do I add or drop a course?\nUse the Add/Drop tool in the student portal before the add/drop deadline listed in the academic calendar. Dropping after the deadline may result in a withdrawal on your record and no refund."
+  },
+  {
+    "id": "faq-7",
+    "category": "Course Registration",
+    "question": "What happens if a course is full?",
+    "answer": "You can join the waitlist from Course Search. If a seat opens, the next student on the list is enrolled automatically and notified by email.",
+    "text": "What happens if a course is full?\nYou can join the waitlist from Course Search. If a seat opens, the next student on the list is enrolled automatically and notified by email."
+  },
+  {
+    "id": "faq-8",
+    "category": "Course Registration",
+    "question": "How many courses can I take in one term?",
+    "answer": "Full-time status is typically 3 to 5 courses per term. To take more than 5, you need approval from your program coordinator and a minimum GPA set by your program.",
+    "text": "How many courses can I take in one term?\nFull-time status is typically 3 to 5 courses per term. To take more than 5, you need approval from your program coordinator and a minimum GPA set by your program."
+  },
+  {
+    "id": "faq-9",
+    "category": "Transcripts & Records",
+    "question": "How do I order an official transcript?",
+    "answer": "Order it in the student portal under Records > Transcripts. Choose electronic or paper delivery and pay the transcript fee. Electronic copies usually arrive within two business days.",
+    "text": "How do I order an official transcript?\nOrder it in the student portal under Records > Transcripts. Choose electronic or paper delivery and pay the transcript fee. Electronic copies usually arrive within two business days."
+  },
+  {
+    "id": "faq-10",
+    "category": "Transcripts & Records",
+    "question": "How do I change my name or contact information?",
+    "answer": "Update your address, phone, and email directly in the student portal. A legal name change requires a Name Change Form and a copy of supporting identification submitted to the Registrar's Office.",
+    "text": "How do I change my name or contact information?\nUpdate your address, phone, and email directly in the student portal. A legal name change requires a Name Change Form and a copy of supporting identification submitted to the Registrar's Office."
+  },
+  {
+    "id": "faq-11",
+    "category": "Transcripts & Records",
+    "question": "How can I get proof of enrollment?",
+    "answer": "A confirmation of enrollment letter can be generated instantly in the student portal under Records > Letters. It shows your program, status, and term dates.",
+    "text": "How can I get proof of enrollment?\nA confirmation of enrollment letter can be generated instantly in the student portal under Records > Letters. It shows your program, status, and term dates."
+  },
+  {
+    "id": "faq-12",
+    "category": "Transcripts & Records",
+    "question": "When are final grades released?",
+    "answer": "Final grades are posted to the student portal within about five business days after the end of the exam period. You will get an email when they are available.",
+    "text": "When are final grades released?\nFinal grades are posted to the student portal within about five business days after the end of the exam period. You will get an email when they are available."
+  },
+  {
+    "id": "faq-13",
+    "category": "Housing",
+    "question": "How do I apply for residence?",
+    "answer": "Submit a residence application in the housing portal by the posted deadline and pay the application deposit. Room offers are sent in order of application date.",
+    "text": "How do I apply for residence?\nSubmit a residence application in the housing portal by the posted deadline and pay the application deposit. Room offers are sent in order of application date."
+  },
+  {
+    "id": "faq-14",
+    "category": "Housing",
+    "question": "What is included in the residence fee?",
+    "answer": "The fee covers a furnished room, utilities, internet, and laundry access. Meal plans are optional and priced separately.",
+    "text": "What is included in the residence fee?\nThe fee covers a furnished room, utilities, internet, and laundry access. Meal plans are optional and priced separately."
+  },
+  {
+    "id": "faq-15",
+    "category": "Housing",
+    "question": "Can I choose my roommate?",
+    "answer": "Yes. Both students must request each other in the housing portal during the roommate selection period. If no request is made, you are matched using your lifestyle questionnaire.",
+    "text": "Can I choose my roommate?\nYes. Both students must request each other in the housing portal during the roommate selection period. If no request is made, you are matched using your lifestyle questionnaire."
+  },
+  {
+    "id": "faq-16",
+    "category": "Housing",
+    "question": "How do I report a maintenance problem in residence?",
+    "answer": "Submit a maintenance request in the housing portal or at the front desk of your residence building. Urgent issues such as leaks or heating failures are handled within 24 hours.",
+    "text": "How do I report a maintenance problem in residence?\nSubmit a maintenance request in the housing portal or at the front desk of your residence building. Urgent issues such as leaks or heating failures are handled within 24 hours."
+  },
+  {
+    "id": "faq-17",
+    "category": "Financial Aid",
+    "question": "How do I apply for financial aid?",
+    "answer": "Complete the financial aid application in the student portal and upload any requested documents. Awards are posted to your account once your documents are verified.",
+    "text": "How do I apply for financial aid?\nComplete the financial aid application in the student portal and upload any requested documents. Awards are posted to your account once your documents are verified."
+  },
+  {
+    "id": "faq-18",
+    "category": "Financial Aid",
+    "question": "What scholarships and bursaries are available?",
+    "answer": "The Scholarships page lists entrance awards, in-course scholarships, and need-based bursaries with their deadlines and criteria. Many bursaries use your financial aid application, so you do not need to apply separately.",
+    "text": "What scholarships and bursaries are available?\nThe Scholarships page lists entrance awards, in-course scholarships, and need-based bursaries with their deadlines and criteria. Many bursaries use your financial aid application, so you do not need to apply separately."
+  },
+  {
+    "id": "faq-19",
+    "category": "Financial Aid",
+    "question": "When will my loan or grant money arrive?",
+    "answer": "Government aid is typically deposited at the start of each term once your enrollment is confirmed. If your tuition is due first, you can request a deferral from the Financial Aid Office.",
+    "text": "When will my loan or grant money arrive?\nGovernment aid is typically deposited at the start of each term once your enrollment is confirmed. If your tuition is due first, you can request a deferral from the Financial Aid Office."
+  },
+  {
+    "id": "faq-20",
+    "category": "Financial Aid",
+    "question": "What if my financial situation changes mid-year?",
+    "answer": "Contact the Financial Aid Office to request a reassessment. You will need to provide documents showing the change, such as a job loss letter.",
+    "text": "What if my financial situation changes mid-year?\nContact the Financial Aid Office to request a reassessment. You will need to provide documents showing the change, such as a job loss letter."
+  },
+  {
+    "id": "faq-21",
+    "category": "Student Services",
+    "question": "How do I book a counselling appointment?",
+    "answer": "Book through the Wellness Centre page in the student portal or call the front desk. Appointments are free and confidential for registered students.",
+    "text": "How do I book a counselling appointment?\nBook through the Wellness Centre page in the student portal or call the front desk. Appointments are free and confidential for registered students."
+  },
+  {
+    "id": "faq-22",
+    "category": "Student Services",
+    "question": "How do I request academic accommodations?",
+    "answer": "Register with Accessibility Services and submit supporting documentation. An advisor will meet with you to set up an accommodation plan that you can share with your instructors.",
+    "text": "How do I request academic accommodations?\nRegister with Accessibility Services and submit supporting documentation. An advisor will meet with you to set up an accommodation plan that you can share with your instructors."
+  },
+  {
+    "id": "faq-23",
+    "category": "Student Services",
+    "question": "How do I get my student ID card?",
+    "answer": "Pick up your card at the Student Services desk with government photo ID. Bring your enrollment confirmation if you registered less than a week ago.",
+    "text": "How do I get my student ID card?\nPick up your card at the Student Services desk with government photo ID. Bring your enrollment confirmation if you registered less than a week ago."
+  },
+  {
+    "id": "faq-24",
+    "category": "Student Services",
+    "question": "Where can I get career help?",
+    "answer": "Career Services offers resume reviews, mock interviews, and job postings. Book a drop-in or one-on-one session through the student portal.",
+    "text": "Where can I get career help?\nCareer Services offers resume reviews, mock interviews, and job postings. Book a drop-in or one-on-one session through the student portal."
+  }
+]

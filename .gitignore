@@ -2,3 +2,21 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+.env
+
+# Secrets
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Notebooks
+.ipynb_checkpoints/
+
+# OS and editor junk
+.DS_Store
+Thumbs.db
+
+# Python build/test leftovers
+*.egg-info/
+.coverage
+htmlcov/

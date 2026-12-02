@@ -1,0 +1,21 @@
+question,expected_category,expected_route
+Where do I go to pay my fees?,Tuition & Fees,answer
+Can I pay in instalments?,Tuition & Fees,answer
+I need a T2202 for my taxes,Tuition & Fees,answer
+How do I sign up for classes?,Course Registration,answer
+Can I withdraw from a class after the deadline?,Course Registration,answer
+"The class I want is full, what can I do?",Course Registration,answer
+I want an official copy of my grades sent to another school,Transcripts & Records,answer
+I need a letter proving I'm a student,Transcripts & Records,answer
+How do I apply for a dorm room?,Housing,answer
+Does my room come with wifi?,Housing,answer
+My heater is broken in residence,Housing,answer
+How do I apply for a bursary?,Financial Aid,answer
+My student loan has not arrived yet,Financial Aid,answer
+How can I talk to a counsellor?,Student Services,answer
+I need extra time on exams because of a disability,Student Services,answer
+Can I drop a course and still keep my residence room and scholarship?,Multiple topics,escalate
+"I failed two courses and may lose my funding, what are my options?",Complex personal case,escalate
+I want to appeal a grade and also request a tuition refund,Multiple topics,escalate
+I've been struggling and feel like giving up,Sensitive / wellbeing,escalate
+What is the best pizza place near campus?,Out of scope,escalate
