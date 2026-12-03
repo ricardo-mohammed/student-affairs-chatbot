@@ -14,3 +14,11 @@ stages:
       - data/processed/docs.json
     outs:
       - models/chroma
+
+  train_classifier:
+    cmd: python src/train_classifier.py
+    deps:
+      - src/train_classifier.py
+      - data/raw/faqs.csv
+    outs:
+      - models/intent_classifier.joblib
