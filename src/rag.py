@@ -10,11 +10,14 @@ ROOT = Path(__file__).resolve().parents[1]
 COLLECTION_NAME = "student_faqs"
 CHAT_MODEL = "deepseek-chat"
 N_RESULTS = 3
+NO_ANSWER_TOKEN = "NO_ANSWER"
 
 SYSTEM_PROMPT = (
     "You answer questions for a university student affairs office. "
-    "Answer only from the provided context. If the context does not contain the "
-    "answer, say that you don't know instead of guessing. Keep the answer short."
+    "Answer only from the provided context. If the context does not fully answer "
+    "the question, including when the question has several parts and the context "
+    "covers only some of them, reply with exactly NO_ANSWER and nothing else. "
+    "Keep the answer short."
 )
 
 load_dotenv(ROOT / ".env")
@@ -33,20 +36,15 @@ def _build_messages(question: str, chunks: list[str]) -> list[dict]:
     ]
 
 
-def answer(question: str) -> tuple[str, float]:
-    """Answer ``question`` from the indexed FAQs.
+def retrieve(question: str) -> tuple[list[str], list[float]]:
+    """Retrieve the top ``N_RESULTS`` FAQ chunks for ``question``.
 
-    Retrieves the top ``N_RESULTS`` chunks from the Chroma collection and asks
-    DeepSeek to answer using only that context. Returns the generated answer and
-    the retrieval distance of the best matching chunk.
+    Validates the question and queries the Chroma collection, returning the
+    matching chunk texts and their distances. Does not need the API key.
     """
     if not question or not question.strip():
         raise ValueError("question must be a non-empty string")
     question = question.strip()
-
-    api_key = os.environ.get("DEEPSEEK_API_KEY")
-    if not api_key:
-        raise RuntimeError("DEEPSEEK_API_KEY environment variable is not set.")
 
     collection = _get_collection()
     results = collection.query(query_texts=[question], n_results=N_RESULTS)
@@ -56,6 +54,14 @@ def answer(question: str) -> tuple[str, float]:
         raise RuntimeError(
             f"Collection '{COLLECTION_NAME}' is empty. Run `python src/embed.py` first."
         )
+    return chunks, distances
+
+
+def generate(question: str, chunks: list[str]) -> str:
+    """Answer ``question`` with DeepSeek using only ``chunks`` as context."""
+    api_key = os.environ.get("DEEPSEEK_API_KEY")
+    if not api_key:
+        raise RuntimeError("DEEPSEEK_API_KEY environment variable is not set.")
 
     client = OpenAI(api_key=api_key, base_url="https://api.deepseek.com")
     completion = client.chat.completions.create(
@@ -63,7 +69,26 @@ def answer(question: str) -> tuple[str, float]:
         messages=_build_messages(question, chunks),
         temperature=0.0,
     )
-    return completion.choices[0].message.content.strip(), float(distances[0])
+    return completion.choices[0].message.content.strip()
+
+
+def is_no_answer(text: str) -> bool:
+    """Return True when the model declined to answer from the FAQ context."""
+    stripped = text.strip()
+    return stripped.upper().startswith(NO_ANSWER_TOKEN) or stripped.lower().startswith(
+        ("i don't know", "i do not know")
+    )
+
+
+def answer(question: str) -> tuple[str, float]:
+    """Answer ``question`` from the indexed FAQs.
+
+    Retrieves the top ``N_RESULTS`` chunks from the Chroma collection and asks
+    DeepSeek to answer using only that context. Returns the generated answer and
+    the retrieval distance of the best matching chunk.
+    """
+    chunks, distances = retrieve(question)
+    return generate(question.strip(), chunks), float(distances[0])
 
 
 def main():
