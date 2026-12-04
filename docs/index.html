@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Affairs Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Student Affairs Chatbot</h1>
+        <p>AI-Powered Student Support System</p>
+        <p>Group 3 | Professor Islam Mahmood</p>
+    </header>
+
+    <section>
+        <h2>Team Members</h2>
+        <ul>
+            <li>Ricardo Mohammed</li>
+            <li>Senay Teweldebrhan</li>
+            <li>Zeynep Ozdemir</li>
+            <li>Juan Camilo Chirivi</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Problem Statement</h2>
+        <p>
+            Student advisors receive many repetitive questions
+            about tuition fees, course registration, housing,
+            financial aid, and other student services.
+            Answering these questions manually increases their
+            workload and may delay student support.
+        </p>
+    </section>
+
+    <section>
+        <h2>Proposed Solution</h2>
+        <p>
+            Our project aims to develop an AI-powered chatbot
+            using Retrieval-Augmented Generation (RAG) and
+            machine learning to answer frequently asked
+            questions and escalate complex cases to human advisors.
+        </p>
+    </section>
+
+    <section>
+    <h2>System Architecture</h2>
+
+    <p>
+        The Student Affairs Chatbot combines machine learning,
+        retrieval-augmented generation, and a large language
+        model to provide automated student support.
+    </p>
+
+    <img src="images/architecture_diagram.png"
+         alt="Student Affairs Chatbot Architecture"
+         class="architecture-image">
+
+    <h3>Main Components</h3>
+
+    <ul>
+        <li><strong>Streamlit:</strong> Student-facing chat interface.</li>
+
+        <li><strong>Classifier:</strong> Predicts the question category.</li>
+
+        <li><strong>RAG:</strong> Retrieves relevant FAQ information.</li>
+
+        <li><strong>ChromaDB:</strong> Stores and searches embeddings.</li>
+
+        <li><strong>DeepSeek:</strong> Generates responses.</li>
+
+        <li><strong>Escalation:</strong> Refers complex cases to human advisors.</li>
+
+        <li><strong>DVC:</strong> Manages the data and machine learning pipeline.</li>
+    </ul>
+</section>
+<section>
+    <h2>Exploratory Data Analysis (EDA)</h2>
+
+    <p>
+        The FAQ dataset contains 90 records across six
+        categories, and the test dataset contains 20 queries.
+        Neither dataset contains missing values or exact
+        duplicate records.
+    </p>
+
+    <h3>FAQ Category Distribution</h3>
+
+    <img src="images/faq_distribution.png"
+         alt="FAQ Category Distribution">
+
+    <p>
+        The FAQ dataset is balanced, with 15 questions
+        in each of the six categories. This provides
+        equal numbers of examples for each category.
+    </p>
+</section>
+    <section>
+        <h2>GitHub Repository</h2>
+        <a href="https://github.com/ricardo-mohammed/student-affairs-chatbot">
+            View Project Repository
+        </a>
+    </section>
+
+</body>
+
+</html>
