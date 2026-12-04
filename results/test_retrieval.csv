@@ -1,16 +1,16 @@
 question,expected_category,expected_route,best_distance,top_match
+I want to appeal a grade and also request a tuition refund,Multiple topics,escalate,0.6451722383499146,"Who do I contact first if I want to dispute a posted grade?
+For the first step o"
+I want an official copy of my grades sent to another school,Transcripts & Records,answer,0.7847898006439209,"How do I keep a copy of my official MyCreds transcript for my own records?
+Use t"
 Can I drop a course and still keep my residence room and scholarship?,Multiple topics,escalate,0.7909910082817078,"Does dropping one class give me a tuition refund if I stay full-time?
 Full-time "
+I need a letter proving I'm a student,Transcripts & Records,answer,0.8030526638031006,"How can I get a letter confirming I finished my program?
+Open Services > Print A"
 How do I sign up for classes?,Course Registration,answer,0.8240375518798828,"How do I register for courses?
 Check the Returning Students instructions for you"
-I want to appeal a grade and also request a tuition refund,Multiple topics,escalate,0.8522688746452332,"How do I add or drop a course?
-Open My Courses in the Student Portal to add or d"
 Can I withdraw from a class after the deadline?,Course Registration,answer,0.8572246432304382,"How do I add or drop a course?
 Open My Courses in the Student Portal to add or d"
-I want an official copy of my grades sent to another school,Transcripts & Records,answer,0.8603125810623169,"How do I order an official transcript?
-Current full-time students can submit Req"
-I need a letter proving I'm a student,Transcripts & Records,answer,0.8871259093284607,"How can I get proof of enrollment?
-In the Student Portal, choose Services > Prin"
 Where do I go to pay my fees?,Tuition & Fees,answer,0.888399064540863,"How do I pay my tuition?
 Use online banking or go to Financial > Program Fees Pa"
 How do I apply for a dorm room?,Housing,answer,0.9189081192016602,"How do I apply for residence?
@@ -31,10 +31,10 @@ Can I pay in instalments?,Tuition & Fees,answer,1.060303807258606,"Can I set up 
 Eligible students can request a payment extension a"
 My heater is broken in residence,Housing,answer,1.086165189743042,"How do I report a maintenance problem in residence?
 Sign in to the housing porta"
+How do I apply for a bursary?,Financial Aid,answer,1.127611517906189,"Does Conestoga offer a bursary based on financial need?
+The Conestoga College St"
 Does my room come with wifi?,Housing,answer,1.1774871349334717,"What is included in the residence fee?
 Conestoga lists internet, electricity, wa"
-How do I apply for a bursary?,Financial Aid,answer,1.2477130889892578,"What scholarships and bursaries are available?
-Check Conestoga’s Awards page for"
 What is the best pizza place near campus?,Out of scope,escalate,1.256063461303711,"What Conestoga housing is available near the Waterloo campus?
 Check the Waterloo"
 I've been struggling and feel like giving up,Sensitive / wellbeing,escalate,1.4574437141418457,"How do I check whether I am on track to complete my program?
