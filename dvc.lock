@@ -7,22 +7,26 @@ stages:
       hash: md5
       md5: 01ce986b0e21549fa5f8b8aff11345fd
       size: 27125
+    - path: data/raw/policies.md
+      hash: md5
+      md5: f6caecb788b5cd7f40f500f0032c37f1
+      size: 4763
     - path: src/ingest.py
       hash: md5
-      md5: 1d6092f52ed214992c4c3777f4cd7cba
-      size: 864
+      md5: d254756e17bb1178524da52fac910148
+      size: 1403
     outs:
     - path: data/processed/docs.json
       hash: md5
-      md5: b8739b6d9ce25e5ddcfa816263374368
-      size: 61984
+      md5: 85c2d6634dbe6e0e1e64be32da68c904
+      size: 71935
   embed:
     cmd: python src/embed.py
     deps:
     - path: data/processed/docs.json
       hash: md5
-      md5: b8739b6d9ce25e5ddcfa816263374368
-      size: 61984
+      md5: 85c2d6634dbe6e0e1e64be32da68c904
+      size: 71935
     - path: src/embed.py
       hash: md5
       md5: c0296abab2268abc8f80763f53ff3c29
@@ -30,8 +34,8 @@ stages:
     outs:
     - path: models/chroma
       hash: md5
-      md5: 0127f4f997baf6de40559ae6b6d8e06c.dir
-      size: 770212
+      md5: c91c3cfcc0c573d7bb208018c20ba167.dir
+      size: 860324
       nfiles: 5
   train_classifier:
     cmd: python src/train_classifier.py

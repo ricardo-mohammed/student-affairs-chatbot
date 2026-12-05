@@ -1,90 +1,200 @@
+import logging
+
 import streamlit as st
 
-from rag import generate, is_no_answer, retrieve
+from rag import generate, is_no_answer, parse_clarification, retrieve, retrieved_sources
 from routing import DISTANCE_THRESHOLD, route
 
+STUDENT_SUPPORT_URL = "https://studentsuccess.conestogac.on.ca/"
 ESCALATION_MESSAGE = (
-    "I'm not confident I can answer this one, so I'm passing it to a Student Affairs "
-    "advisor who will follow up with you."
+    "I couldn't find enough information to answer your question. "
+    "Conestoga's Student Success team can help."
 )
 ANSWERED = "answered"
 DISTANCE_REASON = "distance above threshold"
-MODEL_REASON = "model could not answer from FAQs"
+MODEL_REASON = "model could not answer from retrieved sources"
+SUGGESTED_QUESTIONS = [
+    ("Pay tuition", "How do I pay my tuition?"),
+    ("Find my timetable", "Where can I see my class timetable?"),
+    ("Apply for residence", "How do I apply for residence?"),
+    ("Explore financial aid", "How do I apply for financial aid?"),
+]
 
-st.set_page_config(page_title="Student Affairs Chatbot", page_icon="🎓")
-
-st.title("🎓 Student Affairs Chatbot")
-st.caption(
-    "Ask about tuition, registration, exams, housing, and other student services. "
-    "Answers come from the indexed university FAQ."
+st.set_page_config(
+    page_title="Student Affairs Chatbot",
+    page_icon="🎓",
+    initial_sidebar_state="auto",
 )
-show_details = st.sidebar.checkbox("Show routing details", value=False)
-
 if "messages" not in st.session_state:
-    st.session_state.messages = [
-        {
-            "role": "assistant",
-            "content": "Hi! What would you like to know about student affairs?",
-        }
-    ]
+    st.session_state.messages = []
+
+
+def start_new_chat() -> None:
+    st.session_state.messages = []
+    st.session_state.pop("clarification_for", None)
+
+
+with st.sidebar:
+    st.subheader("Conestoga Student Affairs")
+    st.button("New chat", on_click=start_new_chat, width="stretch")
+    st.markdown(f"[Contact Student Success ↗]({STUDENT_SUPPORT_URL})")
+    with st.expander("Demo settings"):
+        show_details = st.checkbox("Show routing details", value=False)
+
+st.html("""
+<style>
+    .student-hero {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        display: grid;
+        align-content: center;
+        min-height: 11rem;
+        padding: clamp(1.4rem, 4vw, 2.6rem);
+        border-radius: 1.35rem;
+        background: linear-gradient(115deg, #142c46, #163c55 72%, #0b615e);
+        box-shadow: 0 12px 28px rgba(17, 42, 65, .12);
+    }
+    .student-hero::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: auto -2.5rem -10rem auto;
+        width: 22rem;
+        height: 22rem;
+        border: 1px solid rgba(157, 230, 216, .32);
+        border-radius: 50%;
+        box-shadow: 0 0 0 1.8rem rgba(157, 230, 216, .10),
+                    0 0 0 3.6rem rgba(157, 230, 216, .06);
+        pointer-events: none;
+    }
+    .student-hero h1 {
+        color: #fff;
+        margin: 0 0 .55rem;
+        padding: 0;
+        font-size: clamp(1.8rem, 5vw, 2.85rem);
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -.035em;
+    }
+    .student-hero p {
+        max-width: 29rem;
+        margin: 0;
+        color: #e0edf2;
+        font-size: 1rem;
+    }
+</style>
+<header class="student-hero">
+    <h1>Student Affairs Chatbot</h1>
+    <p>Find answers about tuition, course registration, housing, and other Conestoga student services.</p>
+</header>
+""")
 
 
 def render(message: dict) -> None:
     """Draw one message inside the current chat container."""
-    if message.get("decision") == "escalate":
+    decision = message.get("decision")
+    if decision == "escalate":
         st.warning(message["content"])
+        st.markdown(f"[Get help from Student Success]({STUDENT_SUPPORT_URL})")
     else:
         st.markdown(message["content"])
+
+    sources = message.get("sources", [])
+    if sources:
+        st.caption("Retrieved sources")
+        for index, (title, url) in enumerate(sources, start=1):
+            st.markdown(f"- [{index}. {title}](<{url}>)")
+
     if show_details and message.get("distance") is not None:
-        outcome = "escalated" if message.get("decision") == "escalate" else "answered"
-        caption = (
+        outcome = {"answer": ANSWERED, "escalate": "escalated", "clarify": "clarification requested"}
+        st.caption(
             f"Distance {message['distance']:.2f} (threshold {DISTANCE_THRESHOLD}) · "
-            f"{outcome} · {message.get('reason') or outcome}"
+            f"{outcome[decision]} · {message['reason']}"
         )
-        if message.get("closest_faq"):
-            caption += f"  \nClosest FAQ: {message['closest_faq']}"
-        st.caption(caption)
+        matches = message.get("matches", [])
+        if matches:
+            with st.expander(f"Retrieved matches ({len(matches)})"):
+                for title, distance in matches:
+                    st.write(f"{distance:.2f} · {title}")
 
 
-def reply_to(prompt: str) -> dict:
-    """Retrieve, route, and call the LLM only when the question looks answerable."""
+def reply_to(prompt: str, *, follow_up_to: str = "", search_question: str = "") -> dict:
+    """Retrieve context, route the question, and generate a reply when appropriate."""
+    query = search_question or prompt
+    if follow_up_to and not search_question:
+        query = f"{follow_up_to}\nStudent clarification: {prompt}"
+    reply = {"role": "assistant", "sources": []}
     try:
-        chunks, distances = retrieve(prompt)
+        chunks, distances = retrieve(query)
         best_distance = float(distances[0])
-        faq_question = chunks[0].split("\n", 1)[0].strip()
-        closest_faq = faq_question[:100] + "..." if len(faq_question) > 100 else faq_question
         decision = route(best_distance)
+        reply.update(
+            distance=best_distance,
+            matches=[(chunk.split("\n", 1)[0].strip(), float(distance))
+                     for chunk, distance in zip(chunks, distances)],
+        )
         if decision == "escalate":
             content, reason = ESCALATION_MESSAGE, DISTANCE_REASON
         else:
-            content = generate(prompt, chunks)
-            reason = ANSWERED
-            if is_no_answer(content):
+            content = generate(query, chunks)
+            clarification, choices = parse_clarification(content)
+            if clarification and not follow_up_to:
+                content, decision, reason = clarification, "clarify", "student intent is unclear"
+                reply["choices"] = choices
+            elif clarification or not content or is_no_answer(content):
                 content, decision, reason = ESCALATION_MESSAGE, "escalate", MODEL_REASON
-    except Exception as exc:
-        content = f"Sorry, I couldn't answer that: {exc}"
-        best_distance, decision, reason, closest_faq = None, None, None, None
-    return {
-        "role": "assistant",
-        "content": content,
-        "distance": best_distance,
-        "decision": decision,
-        "reason": reason,
-        "closest_faq": closest_faq,
-    }
+            else:
+                reason = ANSWERED
+                reply["sources"] = retrieved_sources(chunks)
+        reply.update(content=content, decision=decision, reason=reason)
+    except Exception:
+        logging.getLogger(__name__).exception("Could not complete a chat reply")
+        return {
+            "role": "assistant",
+            "content": "The chatbot is temporarily unavailable. Please try again or use the Student Success link.",
+        }
+    return reply
 
 
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         render(message)
 
-if prompt := st.chat_input("Ask a question..."):
+follow_up_to = st.session_state.get("clarification_for", "")
+selected_label, selected_question = "", ""
+if follow_up_to:
+    choices = st.session_state.messages[-1].get("choices", [])
+    with st.container(border=True):
+        if choices:
+            st.markdown("**Choose what you meant**")
+            with st.container(horizontal=True):
+                for index, (label, question) in enumerate(choices):
+                    if st.button(label, key=f"clarification_{len(st.session_state.messages)}_{index}"):
+                        selected_label, selected_question = label, question
+        else:
+            st.caption("Type your reply below to continue.")
+elif not any(message["role"] == "user" for message in st.session_state.messages):
+    with st.container(border=True):
+        st.markdown("**Suggested questions**")
+        with st.container(horizontal=True):
+            for index, (label, question) in enumerate(SUGGESTED_QUESTIONS):
+                if st.button(label, key=f"suggested_{index}"):
+                    selected_label = question
+
+placeholder = "Reply to the clarification…" if follow_up_to else "Ask a question about Conestoga"
+typed_reply = st.chat_input(placeholder)
+prompt = selected_label or (typed_reply or "").strip()
+if prompt:
+    st.session_state.pop("clarification_for", None)
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
         st.markdown(prompt)
-
     with st.chat_message("assistant"):
-        with st.spinner("Searching the FAQ..."):
-            message = reply_to(prompt)
+        with st.spinner("Searching Conestoga sources..."):
+            message = reply_to(prompt, follow_up_to=follow_up_to, search_question=selected_question)
+        if message.get("decision") == "clarify":
+            st.session_state.clarification_for = prompt
         st.session_state.messages.append(message)
         render(message)
+    st.rerun()

@@ -4,6 +4,7 @@ stages:
     deps:
       - src/ingest.py
       - data/raw/faqs.csv
+      - data/raw/policies.md
     outs:
       - data/processed/docs.json
 
