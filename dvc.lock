@@ -9,8 +9,8 @@ stages:
       size: 27125
     - path: data/raw/policies.md
       hash: md5
-      md5: f6caecb788b5cd7f40f500f0032c37f1
-      size: 4763
+      md5: 420d58a473789db9a5da4ef13b533688
+      size: 4819
     - path: src/ingest.py
       hash: md5
       md5: d254756e17bb1178524da52fac910148
@@ -34,7 +34,7 @@ stages:
     outs:
     - path: models/chroma
       hash: md5
-      md5: c91c3cfcc0c573d7bb208018c20ba167.dir
+      md5: 8c9ce4458247b7a3168f1eb00a540682.dir
       size: 860324
       nfiles: 5
   train_classifier:
@@ -46,10 +46,10 @@ stages:
       size: 27125
     - path: src/train_classifier.py
       hash: md5
-      md5: 893749b78f1ba3238a6b6fc32d64be85
-      size: 3626
+      md5: add3776be90012aca7ddfc5e58fb778f
+      size: 3530
     outs:
     - path: models/intent_classifier.joblib
       hash: md5
-      md5: 91985eea1e04de48360c550d60b483c1
+      md5: 75903750084dc225d8f72653672df556
       size: 21932

@@ -2,8 +2,9 @@ import logging
 
 import streamlit as st
 
+from classifier import classify
 from rag import generate, is_no_answer, parse_clarification, retrieve, retrieved_sources
-from routing import DISTANCE_THRESHOLD, route
+from routing import CONFIDENCE_THRESHOLD, DISTANCE_THRESHOLD, route
 
 STUDENT_SUPPORT_URL = "https://studentsuccess.conestogac.on.ca/"
 ESCALATION_MESSAGE = (
@@ -12,6 +13,7 @@ ESCALATION_MESSAGE = (
 )
 ANSWERED = "answered"
 DISTANCE_REASON = "distance above threshold"
+CONFIDENCE_REASON = "category confidence below threshold"
 MODEL_REASON = "model could not answer from retrieved sources"
 SUGGESTED_QUESTIONS = [
     ("Pay tuition", "How do I pay my tuition?"),
@@ -107,6 +109,18 @@ def render(message: dict) -> None:
             st.markdown(f"- [{index}. {title}](<{url}>)")
 
     if show_details and message.get("distance") is not None:
+        # Show classifier results only in the optional demo details.
+        if message.get("confidence") is not None:
+            threshold = (
+                "disabled until validation"
+                if CONFIDENCE_THRESHOLD is None
+                else f"{CONFIDENCE_THRESHOLD:.2%}"
+            )
+            st.caption(
+                f"Category: {message['category']} · "
+                f"Category confidence: {message['confidence']:.2%} · "
+                f"Confidence threshold: {threshold}"
+            )
         outcome = {"answer": ANSWERED, "escalate": "escalated", "clarify": "clarification requested"}
         st.caption(
             f"Distance {message['distance']:.2f} (threshold {DISTANCE_THRESHOLD}) · "
@@ -126,16 +140,27 @@ def reply_to(prompt: str, *, follow_up_to: str = "", search_question: str = "") 
         query = f"{follow_up_to}\nStudent clarification: {prompt}"
     reply = {"role": "assistant", "sources": []}
     try:
+        # Classify the same request used for retrieval, including clarification.
+        category, confidence = classify(query)
         chunks, distances = retrieve(query)
         best_distance = float(distances[0])
-        decision = route(best_distance)
+        # The existing router accepts confidence; its cutoff stays disabled.
+        decision = route(best_distance, confidence=confidence)
         reply.update(
+            category=category,
+            confidence=confidence,
             distance=best_distance,
             matches=[(chunk.split("\n", 1)[0].strip(), float(distance))
                      for chunk, distance in zip(chunks, distances)],
         )
         if decision == "escalate":
-            content, reason = ESCALATION_MESSAGE, DISTANCE_REASON
+            # Keep the distance reason separate from a future confidence cutoff.
+            reason = (
+                DISTANCE_REASON
+                if best_distance > DISTANCE_THRESHOLD
+                else CONFIDENCE_REASON
+            )
+            content = ESCALATION_MESSAGE
         else:
             content = generate(query, chunks)
             clarification, choices = parse_clarification(content)
