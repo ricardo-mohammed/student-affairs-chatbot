@@ -23,3 +23,46 @@ stages:
       - data/raw/faqs.csv
     outs:
       - models/intent_classifier.joblib
+
+  tune_routing:
+    cmd: python src/tune_routing.py
+    deps:
+      - src/tune_routing.py
+      - src/evaluate.py
+      - src/rag.py
+      - src/classifier.py
+      - src/routing.py
+      - models/intent_classifier.joblib
+      - models/chroma
+      - data/processed/docs.json
+      - data/raw/faqs.csv
+      - data/raw/test_queries.csv
+      - data/raw/validation_queries.csv
+    outs:
+      - models/routing_thresholds.json
+      - results/validation/predictions.csv
+      - results/validation/threshold_comparison.csv
+
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - src/rag.py
+      - src/classifier.py
+      - src/routing.py
+      - models/intent_classifier.joblib
+      - models/chroma
+      - models/routing_thresholds.json
+      - data/processed/docs.json
+      - data/raw/faqs.csv
+      - data/raw/validation_queries.csv
+      - data/raw/test_queries.csv
+      - data/raw/final_test_queries.csv
+    metrics:
+      - results/evaluation/metrics.json:
+          cache: false
+    outs:
+      - results/evaluation/predictions.csv
+      - results/evaluation/classification_report.csv
+      - results/evaluation/confusion_matrix.csv
+      - results/evaluation/figures

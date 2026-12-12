@@ -34,7 +34,7 @@ stages:
     outs:
     - path: models/chroma
       hash: md5
-      md5: 8c9ce4458247b7a3168f1eb00a540682.dir
+      md5: 4281198ee46b9b4aa93d1c9759bddd3e.dir
       size: 860324
       nfiles: 5
   train_classifier:
@@ -46,10 +46,145 @@ stages:
       size: 27125
     - path: src/train_classifier.py
       hash: md5
-      md5: add3776be90012aca7ddfc5e58fb778f
-      size: 3530
+      md5: 893749b78f1ba3238a6b6fc32d64be85
+      size: 3626
     outs:
     - path: models/intent_classifier.joblib
       hash: md5
-      md5: 75903750084dc225d8f72653672df556
+      md5: 15c44551eca5c3557c827c18397cc42c
       size: 21932
+  tune_routing:
+    cmd: python src/tune_routing.py
+    deps:
+    - path: data/processed/docs.json
+      hash: md5
+      md5: 85c2d6634dbe6e0e1e64be32da68c904
+      size: 71935
+    - path: data/raw/faqs.csv
+      hash: md5
+      md5: 01ce986b0e21549fa5f8b8aff11345fd
+      size: 27125
+    - path: data/raw/test_queries.csv
+      hash: md5
+      md5: e8bddf564091f17616804179a90e3d21
+      size: 1368
+    - path: data/raw/validation_queries.csv
+      hash: md5
+      md5: 106f6acc443cfef2b36582951799f32b
+      size: 6364
+    - path: models/chroma
+      hash: md5
+      md5: 4281198ee46b9b4aa93d1c9759bddd3e.dir
+      size: 860324
+      nfiles: 5
+    - path: models/intent_classifier.joblib
+      hash: md5
+      md5: 15c44551eca5c3557c827c18397cc42c
+      size: 21932
+    - path: src/classifier.py
+      hash: md5
+      md5: 4c8b23ca525ba42cd25bca81219094d1
+      size: 1410
+    - path: src/evaluate.py
+      hash: md5
+      md5: c374078ba32893e0bc520db8aaf35d9d
+      size: 15498
+    - path: src/rag.py
+      hash: md5
+      md5: 360c1dff1ba76f6442db42eeeee67c10
+      size: 6016
+    - path: src/routing.py
+      hash: md5
+      md5: ea2c8c2086d439fb6b4ac3204cdd5a5c
+      size: 2661
+    - path: src/tune_routing.py
+      hash: md5
+      md5: c5677fd30416281448d382fae8a01bc1
+      size: 3553
+    outs:
+    - path: models/routing_thresholds.json
+      hash: md5
+      md5: 2c1d349cd4e5779c9b0c96eeda879d4e
+      size: 1326
+    - path: results/validation/predictions.csv
+      hash: md5
+      md5: 30c4c4be339cfbdf5d34faad556be066
+      size: 11750
+    - path: results/validation/threshold_comparison.csv
+      hash: md5
+      md5: d60cabd56cd60a3e1e8ba74e3d6c1650
+      size: 140153
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/processed/docs.json
+      hash: md5
+      md5: 85c2d6634dbe6e0e1e64be32da68c904
+      size: 71935
+    - path: data/raw/faqs.csv
+      hash: md5
+      md5: 01ce986b0e21549fa5f8b8aff11345fd
+      size: 27125
+    - path: data/raw/final_test_queries.csv
+      hash: md5
+      md5: 6e91244b6278762afcd2ae747e00fc3b
+      size: 6743
+    - path: data/raw/test_queries.csv
+      hash: md5
+      md5: e8bddf564091f17616804179a90e3d21
+      size: 1368
+    - path: data/raw/validation_queries.csv
+      hash: md5
+      md5: 106f6acc443cfef2b36582951799f32b
+      size: 6364
+    - path: models/chroma
+      hash: md5
+      md5: 4281198ee46b9b4aa93d1c9759bddd3e.dir
+      size: 860324
+      nfiles: 5
+    - path: models/intent_classifier.joblib
+      hash: md5
+      md5: 15c44551eca5c3557c827c18397cc42c
+      size: 21932
+    - path: models/routing_thresholds.json
+      hash: md5
+      md5: 2c1d349cd4e5779c9b0c96eeda879d4e
+      size: 1326
+    - path: src/classifier.py
+      hash: md5
+      md5: 4c8b23ca525ba42cd25bca81219094d1
+      size: 1410
+    - path: src/evaluate.py
+      hash: md5
+      md5: c374078ba32893e0bc520db8aaf35d9d
+      size: 15498
+    - path: src/rag.py
+      hash: md5
+      md5: 360c1dff1ba76f6442db42eeeee67c10
+      size: 6016
+    - path: src/routing.py
+      hash: md5
+      md5: ea2c8c2086d439fb6b4ac3204cdd5a5c
+      size: 2661
+    outs:
+    - path: results/evaluation/classification_report.csv
+      hash: md5
+      md5: 9a2684f8000488bbc3368c6571d6b8e0
+      size: 546
+    - path: results/evaluation/confusion_matrix.csv
+      hash: md5
+      md5: ff678f8699cdb2213c18770a6a2f0cb2
+      size: 272
+    - path: results/evaluation/figures
+      hash: md5
+      md5: f4bc909c7d8134764bc0cd10e73b3e35.dir
+      size: 139437
+      nfiles: 4
+    - path: results/evaluation/metrics.json
+      hash: md5
+      md5: 83cac8791bceabe6ea3783a61e0122b6
+      size: 3525
+    - path: results/evaluation/predictions.csv
+      hash: md5
+      md5: d84eb340ba2c9f2d3c72bf96d65ec977
+      size: 12526

@@ -1,0 +1,37 @@
+question,expected_category,expected_route,relevant_doc_ids,reference_answer
+"I'm setting up Conestoga as a payee at my bank, which number goes in the account field?",Tuition & Fees,answer,faq-5,Select Conestoga College as the payee and use your seven-digit Conestoga student number as the account or reference number.
+"My employer is paying for my program, what do they need from me?",Tuition & Fees,answer,faq-57,Give your sponsor a copy of your confirmed fee invoice. Follow the college's sponsoring agency instructions for submitting a letter that authorizes payment and states which costs are covered.
+Will I get my money back on the card I paid with?,Tuition & Fees,answer,faq-60,Conestoga lists different refund methods depending on how you originally paid. Check the payment-method table on the Refunds & Withdrawals page before submitting your request.
+If I drop one course but I'm still a full-time student do I get anything back?,Tuition & Fees,answer,faq-9,Full-time program fees are charged as a package. Dropping a course does not qualify for a refund if you remain full-time.
+Can working in the industry earn me credit for a class?,Course Registration,answer,faq-62,Conestoga's Prior Learning Assessment and Recognition process can assess skills and knowledge gained through work or other experience for possible academic credit.
+"My credit transfer is still pending, should I keep going to class?",Course Registration,answer,faq-61,Keep attending the course while your credit transfer request is being reviewed. Wait for formal approval from the Credit Transfer Office before changing your enrolment.
+"I'm on academic probation, can I still change my courses?",Course Registration,answer,faq-66,Additional restrictions can apply to registration and changes to enrolment while you are on academic probation. Check the returning student instructions and contact Student Records if you need help making a change.
+When is the cutoff to add a class this term?,Course Registration,answer,faq-15,Check Conestoga's Academic Dates for your term and verify course-specific dates in My Courses in the Student Portal.
+How do I get a stamp on a document from the college?,Transcripts & Records,answer,faq-69,The Registrar's Office handles document verification and adds the college stamp or seal. Bring documents that need a stamp or seal to that office in person.
+I need a letter showing I've graduated.,Transcripts & Records,answer,faq-67,Open Services > Print A Letter in the Student Portal and select Proof of Program Completion Letter.
+Can my parent get information about my account if I give permission?,Transcripts & Records,answer,faq-72,Conestoga lists a Consent for Release of Personal Information form. Current full-time students can find it under Services > My Forms in the Student Portal.
+"I'm applying to universities through OUAC, how do I get them my transcript?",Transcripts & Records,answer,faq-24,"If you are applying through the Ontario Universities' Application Centre, complete its transcript request form through the application service."
+How much does it cost to live at 400B Albert Street?,Housing,answer,faq-78,"For the property at 400B Albert Street in Waterloo, use Conestoga's property page to compare the published monthly rates by room type."
+How do I get out of my residence application after I've submitted it?,Housing,answer,faq-34,Check the cancellation instructions in the agreement for your building. The housing portal provides cancellation forms for completed applications.
+Is my off-campus unit going to come with furniture?,Housing,answer,faq-36,Conestoga describes its off-campus housing as furnished accommodation. Check the listing for your building for the specific furniture and amenities included.
+Can I bring my car to the residence in Kitchener?,Housing,answer,faq-74,The Conestoga College Boulevard residence requires a housing parking permit. Follow the parking instructions on the residence's property page.
+"I got OSAP this year, is it automatic for next year?",Financial Aid,answer,faq-42,Returning students who need OSAP funding must reapply for the new academic year or study period.
+Where do I send the paperwork OSAP asked me for?,Financial Aid,answer,faq-41,Upload the requested forms to your application in the provincial OSAP portal. The college OSAP page explains how to find the document upload screen.
+How will I find out if I won an award?,Financial Aid,answer,faq-81,"Conestoga sends award, scholarship, and bursary notifications to selected students at their Conestoga email address."
+"I live in Alberta, can I use my home province's student aid here?",Financial Aid,answer,faq-45,"Check your home province or territory's student aid program. Once registered, you can ask Conestoga Student Financial Services for help completing provincial enrolment verification forms."
+Where do I go to find a job or get my resume looked at?,Student Services,answer,faq-49,"Contact Career Services through the Talent Hub for help with career planning, employment preparation, and job searches."
+Can I use my student card on the bus?,Student Services,answer,faq-86,Students with the Grand River Transit U-Pass can use their ONE Card on Grand River Transit buses and ION trains. See Conestoga's transit page for eligibility by campus and term.
+How do I get a photo on my student card?,Student Services,answer,faq-48,Follow the ONE Card instructions to upload an approved photo and review the college's pickup instructions for your card.
+Where can I get help with writing and citations for my assignments?,Student Services,answer,faq-90,Conestoga Library Services links to Learning & Study Skills and to Writing & Citing resources.
+Which restaurant near the Doon campus has the best wings?,Out of scope,escalate,,
+What's a good name for my new puppy?,Out of scope,escalate,,
+Can you explain how mortgages work?,Out of scope,escalate,,
+What movies are playing this weekend?,Out of scope,escalate,,
+What's the capital of Australia?,Out of scope,escalate,,
+"If I withdraw from my program after the deadline, will I still owe tuition and lose my housing deposit and my OSAP?",Multiple topics,escalate,,
+"I'm on probation, I need to drop a course, and I'm worried about my scholarship, which comes first?",Multiple topics,escalate,,
+"I'm an international student, my study permit is expiring and I want to switch programs, what do I do?",Personal case,escalate,,
+My roommate is threatening me and I don't feel safe in residence.,Sensitive,escalate,,
+I've been feeling hopeless lately and I don't know who to talk to.,Sensitive,escalate,,
+Something is wrong with my file.,Vague,escalate,,
+I need to talk to a real person about an urgent issue.,Vague,escalate,,

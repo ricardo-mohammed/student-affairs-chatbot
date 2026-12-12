@@ -1,0 +1,37 @@
+question,expected_category,expected_route,relevant_doc_ids,reference_answer
+Can I pay my fees through my bank's website?,Tuition & Fees,answer,faq-1,"Yes. Use online banking, or go to Financial > Program Fees Payment in the Student Portal (portal payments are completed through Flywire)."
+What's the late fee situation if my payment arrives after the due date?,Tuition & Fees,answer,faq-8,Conestoga applies a late fee to tuition fee payments received after the due date. Check your invoice and the college payment page for details.
+"I can only pay part of my tuition right now, can I get more time?",Tuition & Fees,answer,faq-3,"Eligible students can request a payment extension after at least half of the term invoice has been paid and posted, using Financial > My Invoice > View Payment Schedule > Request Extension in the Student Portal."
+Where do I see whether my payment has gone through?,Tuition & Fees,answer,faq-6,"In the Student Portal, select Financial > My Fees to see whether the payment has been posted."
+How can I change my timetable block?,Course Registration,answer,faq-17,Check your Student Portal for a Change Block button. It allows a block change when the option is available and the section has space.
+Where do I apply to have courses from another college recognized?,Course Registration,answer,faq-16,"In the Student Portal, go to My Courses > My Credit Transfer and follow the instructions for submitting a request."
+Do I need to apply to come back if I took a term off without permission?,Course Registration,answer,faq-63,Students are generally required to apply for readmission after an absence of one term or longer without an authorized leave. Check the Readmission Procedure.
+What form do I fill in to leave my program completely?,Course Registration,answer,faq-64,"Use the Withdrawal form under Services > My Forms in the Student Portal, and review the program withdrawal deadlines before submitting it."
+How do I get my transcript sent to a potential employer?,Transcripts & Records,answer,faq-23,"Open the transcript in MyCreds, purchase a share credit if needed, and use Share to send the recipient a secure link."
+Where do I get a lost diploma replaced?,Transcripts & Records,answer,faq-26,Submit the online General Request Form linked under Document replacement on the Grading & transcripts page. A replacement fee applies.
+I need a letter for my RESP provider.,Transcripts & Records,answer,faq-25,"In the Student Portal, choose Services > Print A Letter, then select RESP - Verification of Enrolment."
+How long do I have to contest a mark I disagree with?,Transcripts & Records,answer,faq-71|policy-5,"For the first step of an academic appeal, write to the appropriate faculty member within five business days of receiving the grade."
+Are utilities and internet covered in residence?,Housing,answer,faq-29,"Conestoga lists internet, electricity, water, and heating as included in its student housing."
+How do I tell the housing office that something is broken in my room?,Housing,answer,faq-31,"Sign in to the housing portal and open Maintenance Requests. For help accessing the portal, contact your residence team."
+Can my friend stay over in my residence room?,Housing,answer,faq-35,"Check the guest rules in the housing agreement for your building. Where the agreement requires guest registration, sign in your guest at the front desk."
+Is there somewhere to do laundry at the Boulevard residence?,Housing,answer,faq-73,The Kitchener residence at 99 Conestoga College Boulevard lists laundry rooms with 24-hour access. Laundry is a paid service.
+Do I have to take the loan part of my OSAP?,Financial Aid,answer,faq-79,Ontario allows eligible students to decline the loan after their OSAP application is approved. Check the options in your OSAP account.
+Is there a bursary for students who can't afford their costs?,Financial Aid,answer,faq-83,The Conestoga College Student Assistance Fund Bursary is a need-based award. Check the Student Bursaries page for eligibility and application instructions.
+Can I get OSAP if I only take a couple of courses?,Financial Aid,answer,faq-43,Part-time OSAP is available for eligible students and approved programs. Check the part-time section of Conestoga's OSAP page for course-load requirements and deadlines.
+Are there on-campus jobs for students who qualify for aid?,Financial Aid,answer,faq-44,Yes. The Work Study page explains eligibility and how to find designated on-campus job postings.
+"I lost my student card, what now?",Student Services,answer,faq-85,Suspend the card in the ONE Card portal and follow the college's replacement instructions.
+Is there free tutoring for first-year students?,Student Services,answer,faq-51,Peer Tutoring offers free appointments for eligible first-year courses. Check Peer Tutoring & Peer Assisted Learning in the Student Success Portal.
+How do I borrow a laptop after hours?,Student Services,answer,faq-88,"The Doon, Cambridge, and Waterloo libraries have self-service laptop lending kiosks. Use your ONE Card at a kiosk and check the due time on the emailed receipt."
+"I can't log in to eConestoga, who can help?",Student Services,answer,faq-53,Follow the Student tech help link on the Campus Life & Services page to find support with college technology.
+What time does the nearest Tim Hortons close?,Out of scope,escalate,,
+Can you recommend a good laptop for a computer programming student?,Out of scope,escalate,,
+Who is going to win the hockey game tonight?,Out of scope,escalate,,
+What's the weather going to be like at Doon campus tomorrow?,Out of scope,escalate,,
+Can you write my essay for my business course?,Out of scope,escalate,,
+"My OSAP got rejected, I'm behind on rent, and I'm thinking of withdrawing, what should I do?",Multiple topics,escalate,,
+Can I defer my residence deposit and still keep my scholarship if I switch programs?,Multiple topics,escalate,,
+"My professor gave me a zero for plagiarism and I think it was a mistake, and now I might lose my funding.",Personal case,escalate,,
+I haven't been able to get out of bed for a week and I'm failing everything.,Sensitive,escalate,,
+Everything feels like too much and I can't cope with school anymore.,Sensitive,escalate,,
+I need help with something.,Vague,escalate,,
+Nobody has replied to my email and it's urgent.,Vague,escalate,,
