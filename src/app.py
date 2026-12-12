@@ -1,3 +1,4 @@
+import hashlib
 import logging
 import subprocess
 import sys
@@ -12,6 +13,17 @@ ARTIFACTS = (
     "models/routing_thresholds.json",
     "data/processed/docs.json",
 )
+INPUTS = (
+    "data/raw/faqs.csv",
+    "data/raw/policies.md",
+    "data/raw/validation_queries.csv",
+    "data/raw/test_queries.csv",
+    "src/ingest.py",
+    "src/embed.py",
+    "src/train_classifier.py",
+    "src/tune_routing.py",
+)
+FINGERPRINT_PATH = "models/build_fingerprint.txt"
 BUILD_SCRIPTS = ("ingest.py", "embed.py", "train_classifier.py", "tune_routing.py")
 
 STUDENT_SUPPORT_URL = "https://studentsuccess.conestogac.on.ca/"
@@ -39,10 +51,28 @@ if "messages" not in st.session_state:
     st.session_state.messages = []
 
 
+def input_fingerprint() -> str:
+    """Hash the raw data and build scripts that determine the saved artifacts."""
+    digest = hashlib.sha256()
+    for name in INPUTS:
+        digest.update(name.encode())
+        digest.update((ROOT / name).read_bytes())
+    return digest.hexdigest()
+
+
 @st.cache_resource
 def prepare_knowledge_base() -> None:
-    """Build the deployment artifacts once when any of them is missing."""
-    if all((ROOT / artifact).exists() for artifact in ARTIFACTS):
+    """Build the artifacts once per process when missing or the inputs changed."""
+    fingerprint = input_fingerprint()
+    fingerprint_file = ROOT / FINGERPRINT_PATH
+    built = (
+        fingerprint_file.read_text(encoding="utf-8").strip()
+        if fingerprint_file.is_file()
+        else ""
+    )
+    if built == fingerprint and all(
+        (ROOT / artifact).exists() for artifact in ARTIFACTS
+    ):
         return
     with st.spinner("Preparing the knowledge base, this takes a minute the first time..."):
         for script in BUILD_SCRIPTS:
@@ -59,6 +89,7 @@ def prepare_knowledge_base() -> None:
                 detail = "\n".join(tail or ["No error output."])
                 st.error(f"Setup failed while running src/{script}:\n\n```\n{detail}\n```")
                 st.stop()
+        fingerprint_file.write_text(fingerprint, encoding="utf-8")
 
 
 prepare_knowledge_base()
