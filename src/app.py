@@ -1,10 +1,18 @@
 import logging
+import subprocess
+import sys
+from pathlib import Path
 
 import streamlit as st
 
-from classifier import classify
-from rag import generate, is_no_answer, parse_clarification, retrieve, retrieved_sources
-from routing import CONFIDENCE_THRESHOLD, DISTANCE_THRESHOLD, route
+ROOT = Path(__file__).resolve().parents[1]
+ARTIFACTS = (
+    "models/chroma",
+    "models/intent_classifier.joblib",
+    "models/routing_thresholds.json",
+    "data/processed/docs.json",
+)
+BUILD_SCRIPTS = ("ingest.py", "embed.py", "train_classifier.py", "tune_routing.py")
 
 STUDENT_SUPPORT_URL = "https://studentsuccess.conestogac.on.ca/"
 ESCALATION_MESSAGE = (
@@ -29,6 +37,36 @@ st.set_page_config(
 )
 if "messages" not in st.session_state:
     st.session_state.messages = []
+
+
+@st.cache_resource
+def prepare_knowledge_base() -> None:
+    """Build the deployment artifacts once when any of them is missing."""
+    if all((ROOT / artifact).exists() for artifact in ARTIFACTS):
+        return
+    with st.spinner("Preparing the knowledge base, this takes a minute the first time..."):
+        for script in BUILD_SCRIPTS:
+            try:
+                subprocess.run(
+                    [sys.executable, f"src/{script}"],
+                    check=True,
+                    cwd=ROOT,
+                    capture_output=True,
+                    text=True,
+                )
+            except subprocess.CalledProcessError as error:
+                tail = (error.stderr or "").strip().splitlines()[-5:]
+                detail = "\n".join(tail or ["No error output."])
+                st.error(f"Setup failed while running src/{script}:\n\n```\n{detail}\n```")
+                st.stop()
+
+
+prepare_knowledge_base()
+
+# Load these after the bootstrap: routing.py validates the saved artifacts on import.
+from classifier import classify  # noqa: E402
+from rag import generate, is_no_answer, parse_clarification, retrieve, retrieved_sources  # noqa: E402
+from routing import CONFIDENCE_THRESHOLD, DISTANCE_THRESHOLD, route  # noqa: E402
 
 
 def start_new_chat() -> None:
