@@ -2,7 +2,7 @@
 
 A proof-of-concept self-service chatbot for Student Affairs. It answers common student FAQs from a Conestoga-sourced knowledge base, and refers students to Conestoga Student Success when it cannot answer with confidence.
 
-**Live demo:** [LIVE_APP_URL]
+**Live demo:** (https://student-affairs-chatbot-hxpyifjw4qsjxgmrqbe669.streamlit.app/)
 
 > The knowledge base contains 90 Conestoga FAQs and 7 policy and resource summaries. Each FAQ answer cites its Conestoga source page.
 
