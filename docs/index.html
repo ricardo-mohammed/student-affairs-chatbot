@@ -1,3 +1,4 @@
+﻿
 <!DOCTYPE html>
 <html lang="en">
 
@@ -28,6 +29,7 @@
 
     <section>
         <h2>Problem Statement</h2>
+
         <p>
             Student advisors receive many repetitive questions
             about tuition fees, course registration, housing,
@@ -39,68 +41,721 @@
 
     <section>
         <h2>Proposed Solution</h2>
+
         <p>
             Our project aims to develop an AI-powered chatbot
             using Retrieval-Augmented Generation (RAG) and
             machine learning to answer frequently asked
-            questions and escalate complex cases to human advisors.
+            questions and direct complex cases to Student
+            Success support.
+        </p>
+
+        <p>
+            The chatbot retrieves relevant information from
+            our knowledge base, predicts the question category
+            and decides whether it can answer the question.
+            It can also ask for clarification when a question
+            is unclear.
         </p>
     </section>
 
     <section>
-    <h2>System Architecture</h2>
+        <h2>System Architecture</h2>
 
-    <p>
-        The Student Affairs Chatbot combines machine learning,
-        retrieval-augmented generation, and a large language
-        model to provide automated student support.
-    </p>
+        <p>
+            The Student Affairs Chatbot combines machine learning,
+            retrieval-augmented generation and a large language
+            model to provide automated student support.
+        </p>
 
-    <img src="images/architecture_diagram.png"
-         alt="Student Affairs Chatbot Architecture"
-         class="architecture-image">
+        <img src="images/Student Affairs Chatbot Architecture Infographic.png"
+             alt="Student Affairs Chatbot Architecture"
+             class="architecture-image">
 
-    <h3>Main Components</h3>
+        <h3>Main Components</h3>
 
-    <ul>
-        <li><strong>Streamlit:</strong> Student-facing chat interface.</li>
+        <ul>
+            <li>
+                <strong>Streamlit:</strong>
+                Provides the student-facing chat interface.
+            </li>
 
-        <li><strong>Classifier:</strong> Predicts the question category.</li>
+            <li>
+                <strong>Classifier:</strong>
+                Predicts the question category and confidence
+                using TF-IDF and Logistic Regression.
+            </li>
 
-        <li><strong>RAG:</strong> Retrieves relevant FAQ information.</li>
+            <li>
+                <strong>RAG:</strong>
+                Retrieves the top three relevant documents
+                from the knowledge base.
+            </li>
 
-        <li><strong>ChromaDB:</strong> Stores and searches embeddings.</li>
+            <li>
+                <strong>ChromaDB:</strong>
+                Stores and searches document embeddings.
+            </li>
 
-        <li><strong>DeepSeek:</strong> Generates responses.</li>
+            <li>
+                <strong>Routing:</strong>
+                Uses retrieval distance and classifier confidence
+                to decide whether to answer or escalate.
+            </li>
 
-        <li><strong>Escalation:</strong> Refers complex cases to human advisors.</li>
+            <li>
+                <strong>DeepSeek:</strong>
+                Generates responses using the retrieved context.
+            </li>
 
-        <li><strong>DVC:</strong> Manages the data and machine learning pipeline.</li>
-    </ul>
-</section>
-<section>
-    <h2>Exploratory Data Analysis (EDA)</h2>
+            <li>
+                <strong>Clarification:</strong>
+                Asks a follow-up question when the student's
+                request is unclear.
+            </li>
 
-    <p>
-        The FAQ dataset contains 90 records across six
-        categories, and the test dataset contains 20 queries.
-        Neither dataset contains missing values or exact
-        duplicate records.
-    </p>
+            <li>
+                <strong>Escalation:</strong>
+                Provides a Student Success support link when
+                the chatbot cannot answer the question.
+            </li>
 
-    <h3>FAQ Category Distribution</h3>
+            <li>
+                <strong>DVC:</strong>
+                Manages the data and machine learning pipeline.
+            </li>
+        </ul>
+    </section>
 
-    <img src="images/faq_distribution.png"
-         alt="FAQ Category Distribution">
+    <section>
+        <h2>DVC Pipeline</h2>
 
-    <p>
-        The FAQ dataset is balanced, with 15 questions
-        in each of the six categories. This provides
-        equal numbers of examples for each category.
-    </p>
-</section>
+        <p>
+            We use DVC to organize our machine learning
+            workflow and make the project reproducible.
+            The pipeline consists of five main stages.
+        </p>
+
+        <ol>
+            <li>
+                <strong>Ingest:</strong>
+                Prepares the FAQ and policy documents.
+            </li>
+
+            <li>
+                <strong>Embed:</strong>
+                Converts documents into embeddings and stores
+                them in ChromaDB.
+            </li>
+
+            <li>
+                <strong>Train Classifier:</strong>
+                Trains the intent classification model.
+            </li>
+
+            <li>
+                <strong>Tune Routing:</strong>
+                Uses the validation dataset to select
+                routing thresholds.
+            </li>
+
+            <li>
+                <strong>Evaluate:</strong>
+                Measures classification, retrieval and routing
+                performance using the final test dataset.
+            </li>
+        </ol>
+
+        <p>
+            Our classifier was trained using 90 FAQ questions,
+            and our ChromaDB index contains 97 documents,
+            including FAQ and policy content.
+        </p>
+    </section>
+
+    <section>
+        <h2>Exploratory Data Analysis (EDA)</h2>
+
+        <p>
+            During our exploratory data analysis, we examined
+            the FAQ, original test, validation and final test
+            datasets to understand their structure, quality
+            and distribution.
+        </p>
+
+        <h3>Dataset Overview</h3>
+
+        <table border="1" cellpadding="10"
+               style="border-collapse: collapse; width: 100%;">
+
+            <tr>
+                <th>Dataset</th>
+                <th>Records</th>
+                <th>Purpose</th>
+            </tr>
+
+            <tr>
+                <td>FAQ Dataset</td>
+                <td>90</td>
+                <td>Knowledge base and classifier training</td>
+            </tr>
+
+            <tr>
+                <td>Original Test Dataset</td>
+                <td>20</td>
+                <td>Initial testing</td>
+            </tr>
+
+            <tr>
+                <td>Validation Dataset</td>
+                <td>36</td>
+                <td>Routing threshold calibration</td>
+            </tr>
+
+            <tr>
+                <td>Final Test Dataset</td>
+                <td>36</td>
+                <td>Final performance evaluation</td>
+            </tr>
+
+        </table>
+
+        <h3>FAQ Category Distribution</h3>
+
+        <img src="images/faq_distribution.png"
+             alt="FAQ Category Distribution">
+
+        <p>
+            The FAQ dataset is balanced, with 15 questions
+            in each of the six categories. This provides
+            equal numbers of training examples for each category.
+        </p>
+
+        <h3>Validation and Final Test Datasets</h3>
+        <img src="images/category_distribution.png" alt="Category Distribution">
+
+        <p>
+            Both datasets contain 36 questions. Each dataset
+            includes 24 questions expected to be answered
+            and 12 questions expected to be escalated.
+        </p>
+
+        <p>
+            Each of our six main FAQ categories contains
+            four questions in both datasets.
+        </p>
+
+        <h3>Expected Routing Distribution</h3>
+        <img src="images/routing_distribution.png" alt="Expected Routing Distribution">
+
+        <table border="1" cellpadding="10"
+               style="border-collapse: collapse; width: 100%;">
+
+            <tr>
+                <th>Expected Route</th>
+                <th>Validation</th>
+                <th>Final Test</th>
+            </tr>
+
+            <tr>
+                <td>Answer</td>
+                <td>24</td>
+                <td>24</td>
+            </tr>
+
+            <tr>
+                <td>Escalate</td>
+                <td>12</td>
+                <td>12</td>
+            </tr>
+
+        </table>
+
+        <h3>Data Quality</h3>
+
+        <p>
+            We checked the datasets for missing values,
+            duplicate records and repeated questions.
+        </p>
+
+        <ul>
+            <li>
+                The FAQ and original test datasets have no
+                missing values or exact duplicate records.
+            </li>
+
+            <li>
+                The validation and final test datasets have
+                no duplicate records or repeated questions.
+            </li>
+
+            <li>
+                There are no identical questions between
+                the validation and final test datasets after
+                converting them to lowercase and removing
+                extra spaces.
+            </li>
+
+            <li>
+                Both new datasets have 12 missing values
+                in the relevant document IDs and reference
+                answer columns.
+            </li>
+        </ul>
+
+        <p>
+            After checking the expected routing decisions,
+            we found that these missing values belong to
+            escalation questions. Therefore, we do not need
+            to remove or fill these missing values.
+        </p>
+
+        <h3>EDA Conclusion</h3>
+
+        <p>
+            Overall, our datasets have a consistent structure.
+            The FAQ categories are balanced, and the validation
+            and final test datasets have the same category
+            and routing distributions.
+        </p>
+
+        <p>
+            These findings support our proof-of-concept
+            machine learning experiments and evaluation.
+        </p>
+    </section>
+
+    <section>
+        <h2>Machine Learning Model</h2>
+
+        <p>
+            We use TF-IDF and Logistic Regression to predict
+            the category of a student's question.
+        </p>
+
+        <p>
+            TF-IDF converts text into numerical features,
+            and Logistic Regression uses these features
+            to classify the question.
+        </p>
+
+        <h3>Question Categories</h3>
+
+        <ul>
+            <li>Course Registration</li>
+            <li>Financial Aid</li>
+            <li>Housing</li>
+            <li>Student Services</li>
+            <li>Transcripts &amp; Records</li>
+            <li>Tuition &amp; Fees</li>
+        </ul>
+
+        <p>
+            The classifier also provides a confidence score,
+            which is used together with retrieval distance
+            in our routing mechanism.
+        </p>
+    </section>
+
+    <section>
+        <h2>Routing and Threshold Calibration</h2>
+
+        <p>
+            Our routing mechanism decides whether the chatbot
+            should answer a question or direct the student
+            to Student Success support.
+        </p>
+
+        <p>
+            We used 36 validation questions to select
+            our routing thresholds. The thresholds were
+            fixed before evaluating the final test dataset.
+        </p>
+
+        <ul>
+            <li>
+                <strong>Distance threshold:</strong> 1.1985
+            </li>
+
+            <li>
+                <strong>Confidence threshold:</strong> 19.26%
+            </li>
+
+            <li>
+                <strong>Validation balanced accuracy:</strong>
+                95.83%
+            </li>
+        </ul>
+
+        <p>
+            If the retrieval distance is too high or the
+            classifier confidence is too low, the question
+            is escalated. Otherwise, the retrieved documents
+            are passed to DeepSeek for response generation.
+        </p>
+    </section>
+
+    <section>
+        <h2>Model Evaluation and Results</h2>
+
+        <p>
+            We evaluated our chatbot using a final test
+            dataset containing 36 synthetic questions.
+            The classification evaluation includes 24
+            questions from our six main FAQ categories.
+        </p>
+
+        <h3>Overall Performance</h3>
+
+        <table border="1" cellpadding="10"
+               style="border-collapse: collapse; width: 100%;">
+
+            <tr>
+                <th>Evaluation Metric</th>
+                <th>Result</th>
+            </tr>
+
+            <tr>
+                <td>Category Accuracy</td>
+                <td>83.33%</td>
+            </tr>
+
+            <tr>
+                <td>Macro Precision</td>
+                <td>86.67%</td>
+            </tr>
+
+            <tr>
+                <td>Macro Recall</td>
+                <td>83.33%</td>
+            </tr>
+
+            <tr>
+                <td>Macro F1-score</td>
+                <td>80.21%</td>
+            </tr>
+
+            <tr>
+                <td>Routing Accuracy</td>
+                <td>83.33%</td>
+            </tr>
+
+            <tr>
+                <td>Routing Balanced Accuracy</td>
+                <td>79.17%</td>
+            </tr>
+
+            <tr>
+                <td>Escalation Precision</td>
+                <td>80.00%</td>
+            </tr>
+
+            <tr>
+                <td>Escalation Recall</td>
+                <td>66.67%</td>
+            </tr>
+
+            <tr>
+                <td>Retrieval Hit@1</td>
+                <td>91.67%</td>
+            </tr>
+
+            <tr>
+                <td>Retrieval Hit@3</td>
+                <td>100%</td>
+            </tr>
+
+        </table>
+
+        <h3>Classification Performance</h3>
+    <img src="images/classifier_confusion.png" alt="Classifier Confusion Matrix">
+    <img src="images/confidence_distribution.png" alt="Classifier Confidence Distribution">
+
+        <p>
+            Our classifier correctly predicted 20 out of
+            24 category questions. Most categories showed
+            good performance.
+        </p>
+
+        <p>
+            However, Tuition &amp; Fees was the weakest
+            category, with a recall of 25%. This shows
+            that we need more diverse training examples
+            to improve the classification performance.
+        </p>
+
+        <h3>Retrieval Performance</h3>
+    <img src="images/retrieval_hit_rate.png" alt="Retrieval Hit Rate">
+
+        <p>
+            Our retrieval system achieved a Hit@1 score
+            of 91.67% and a Hit@3 score of 100%.
+        </p>
+
+        <p>
+            This means that the relevant information was
+            found among the top three retrieved documents
+            in all evaluated retrieval cases.
+        </p>
+
+        <p>
+            However, successful retrieval does not guarantee
+            that the generated chatbot answer is correct.
+        </p>
+
+        <h3>Routing Performance</h3>
+    <img src="images/routing_confusion.png" alt="Routing Confusion Matrix">
+
+        <p>
+            Our combined routing mechanism correctly
+            classified 30 out of 36 routing decisions.
+        </p>
+
+        <table border="1" cellpadding="10"
+               style="border-collapse: collapse; width: 100%;">
+
+            <tr>
+                <th>Actual / Predicted</th>
+                <th>Answer</th>
+                <th>Escalate</th>
+            </tr>
+
+            <tr>
+                <th>Answer</th>
+                <td>22</td>
+                <td>2</td>
+            </tr>
+
+            <tr>
+                <th>Escalate</th>
+                <td>4</td>
+                <td>8</td>
+            </tr>
+
+        </table>
+
+        <p>
+            There were two unnecessary escalations and
+            four missed escalations. Reducing missed
+            escalations is an important area for improvement.
+        </p>
+    </section>
+
+    <section>
+        <h2>Comparison of Routing Methods</h2>
+
+        <p>
+            We compared three routing methods to understand
+            whether adding classifier confidence improves
+            our routing performance.
+        </p>
+
+        <table border="1" cellpadding="10"
+               style="border-collapse: collapse; width: 100%;">
+
+            <tr>
+                <th>Metric</th>
+                <th>Baseline Distance Only</th>
+                <th>Tuned Distance Only</th>
+                <th>Combined Routing</th>
+            </tr>
+
+            <tr>
+                <td>Accuracy</td>
+                <td>88.89%</td>
+                <td>86.11%</td>
+                <td>83.33%</td>
+            </tr>
+
+            <tr>
+                <td>Balanced Accuracy</td>
+                <td>83.33%</td>
+                <td>81.25%</td>
+                <td>79.17%</td>
+            </tr>
+
+            <tr>
+                <td>Escalation Precision</td>
+                <td>100%</td>
+                <td>88.89%</td>
+                <td>80%</td>
+            </tr>
+
+            <tr>
+                <td>Escalation Recall</td>
+                <td>66.67%</td>
+                <td>66.67%</td>
+                <td>66.67%</td>
+            </tr>
+
+            <tr>
+                <td>Unnecessary Escalations</td>
+                <td>0</td>
+                <td>1</td>
+                <td>2</td>
+            </tr>
+
+            <tr>
+                <td>Missed Escalations</td>
+                <td>4</td>
+                <td>4</td>
+                <td>4</td>
+            </tr>
+
+        </table>
+
+        <h3>Findings</h3>
+
+        <p>
+            The distance-only baseline achieved the highest
+            accuracy on our final test dataset.
+            Adding classifier confidence did not improve
+            the routing performance.
+        </p>
+
+        <p>
+            All three methods had four missed escalations.
+            The combined method also produced more
+            unnecessary escalations.
+        </p>
+
+        <p>
+            This experiment helped us understand that
+            adding more complexity to a model does not
+            always lead to better results.
+        </p>
+    </section>
+
+    <section>
+        <h2>Limitations</h2>
+
+        <ul>
+            <li>
+                Our training and evaluation datasets
+                are small and synthetic.
+            </li>
+
+            <li>
+                The classifier only covers six main
+                Student Affairs categories.
+            </li>
+
+            <li>
+                Some questions that should be escalated
+                are routed toward answering.
+            </li>
+
+            <li>
+                Retrieval performance does not guarantee
+                correct generated answers.
+            </li>
+
+            <li>
+                Routing is evaluated before the language
+                model's clarification or refusal.
+            </li>
+
+            <li>
+                We have not completed a separate evaluation
+                of the generated answer quality.
+            </li>
+
+            <li>
+                The chatbot provides a Student Success
+                support link instead of automatically
+                connecting students with a human advisor.
+            </li>
+        </ul>
+
+        <p>
+            Our application is a proof of concept and
+            requires further testing before it can be
+            used as a real student support system.
+        </p>
+    </section>
+
+    <section>
+        <h2>Future Improvements</h2>
+
+        <ul>
+            <li>Expand the FAQ and training datasets.</li>
+
+            <li>
+                Include more diverse questions in each category.
+            </li>
+
+            <li>
+                Improve the classification of Tuition &amp; Fees
+                questions.
+            </li>
+
+            <li>
+                Improve the routing mechanism to reduce
+                missed escalations.
+            </li>
+
+            <li>
+                Evaluate the quality and accuracy of
+                generated answers.
+            </li>
+
+            <li>
+                Test the chatbot with real student questions
+                using appropriate privacy protections.
+            </li>
+
+            <li>
+                Develop a real human advisor handoff system.
+            </li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Conclusion</h2>
+
+        <p>
+            In this project, we developed a Student Affairs
+            Chatbot using machine learning, RAG, ChromaDB,
+            DeepSeek, Streamlit and DVC.
+        </p>
+
+        <p>
+            Our results show that the chatbot can classify
+            student questions, retrieve relevant information
+            and make routing decisions.
+        </p>
+
+        <p>
+            The classifier achieved an accuracy of 83.33%,
+            and the retrieval system achieved a Hit@3
+            score of 100% on the evaluated cases.
+        </p>
+
+        <p>
+            We also found that the distance-only baseline
+            performed better than the combined routing method
+            on our final test dataset.
+        </p>
+
+        <p>
+            Overall, our project demonstrates how machine
+            learning and retrieval-augmented generation
+            can support student services and potentially
+            reduce repetitive work for student advisors.
+            Further improvements and testing are needed
+            before real-world implementation.
+        </p>
+    </section>
+
     <section>
         <h2>GitHub Repository</h2>
+
+        <p>
+            Our source code, datasets, Jupyter notebook
+            and project documentation are available
+            in our GitHub repository.
+        </p>
+
         <a href="https://github.com/ricardo-mohammed/student-affairs-chatbot">
             View Project Repository
         </a>
@@ -109,3 +764,6 @@
 </body>
 
 </html>
+
+
+
